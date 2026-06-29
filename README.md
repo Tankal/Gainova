@@ -1,4 +1,4 @@
-# Kalori Asistanım
+# Gainova
 
 Expo Router tabanlı mobil kalori, makro, su ve vücut ölçümü takip uygulaması.
 
