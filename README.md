@@ -1,50 +1,48 @@
-# Welcome to your Expo app 👋
+# Kalori Asistanım
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Expo Router tabanlı mobil kalori, makro, su ve vücut ölçümü takip uygulaması.
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Kurulum
 
 ```bash
-npm run reset-project
+npm install
+npx expo start --clear
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Expo Go ile test ederken eski experience/cache kalmışsa uygulamayı tamamen kapatıp açın. Gerekirse Expo Go storage/cache temizleyin.
 
-## Learn more
+## Local Veri
 
-To learn more about developing your project with Expo, look at the following resources:
+Uygulama SQLite için `kalori_asistanim_v1.db` dosyasını, SecureStore için `kalori_asistanim_v1:` namespace'li anahtarları kullanır. İlk açılışta `user_profile` yoksa default profil otomatik oluşturulur ve günlük snapshot senkronizasyonu bundan sonra çalışır.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Geliştirme sırasında local veriyi onarmak veya sıfırlamak gerekirse `src/db/index.ts` içinde export edilen helperlar kullanılabilir:
 
-## Join the community
+```ts
+repairLocalDatabase();
+resetLocalDatabase();
+```
 
-Join our community of developers creating universal apps.
+Partner profil seçimi için sadece bu projeye ait `kalori_asistanim_v1:partner_profile_id` key'i kullanılır.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Firebase Env
+
+Partner bildirimleri Expo Push API ve Firebase Firestore kullanır. Gerekli değişkenleri `.env` içinde tanımlayın; `.env` dosyaları git'e eklenmez.
+
+```bash
+EXPO_PUBLIC_FIREBASE_API_KEY=
+EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=
+EXPO_PUBLIC_FIREBASE_PROJECT_ID=
+EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=
+EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
+EXPO_PUBLIC_FIREBASE_APP_ID=
+```
+
+## Kontrol Komutları
+
+```bash
+npx tsc --noEmit
+npm run lint
+npx expo config --type public
+npx expo-doctor
+npx expo export --platform android
+```

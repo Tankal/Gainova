@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "kalori-asistanim",
+    "name": "Kalori Asistanım",
     "slug": "kalori-asistanim",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -12,6 +12,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.sefatankal.kaloriasistanim",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -38,11 +39,29 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-sqlite",
+      "expo-secure-store",
+      "expo-notifications",
+      "expo-font",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "caf62a85-35bd-4e5e-834e-32e04fb1cb5b"
+      }
+    },
+    "owner": "tankal",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/caf62a85-35bd-4e5e-834e-32e04fb1cb5b"
     }
   }
 }
